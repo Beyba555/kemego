@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>KemeGo — теңізге саяхат</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KemeGo" data-i18n-attr="aria-label:brandAria"><span class="brand-mark">K</span><span>Keme<span class="brand-accent">Go</span><small data-i18n="brandTagline">ТЕҢІЗБЕН САЯХАТТА</small></span></a>
+    <nav class="main-nav"><a class="active" href="#search" data-i18n="navSearch">Рейсті табу</a><a href="#how" data-i18n="navHow">Бұл қалай жұмыс істейді</a><button class="link-button" id="admin-open" data-i18n="navCarriers">Тасымалдаушыларға</button></nav>
+    <div class="topbar-actions"><label class="language-picker"><span class="language-icon">文</span><select id="language-select" aria-label="Тілді таңдау" data-i18n-attr="aria-label:selectLanguage"><option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="en">ENG</option></select></label><button class="account-button" id="account-open"><span class="user-icon">♙</span><span data-i18n="myTickets">Менің билеттерім</span></button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="search">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="heroEyebrow">ТЕҢІЗ ОЙЛАҒАННАН ЖАҚЫН</span></div>
+        <h1><span data-i18n="heroTitle">Саяхатыңыз</span><br><span data-i18n="heroTitleLine2">теңізден</span> <em data-i18n="heroTitleEm">басталады.</em></h1>
+        <p data-i18n="heroDescription">Рейсті таңдап, өз орныңызды тауып, жаңа жағалауларға сапар шегіңіз.</p>
+        <div class="hero-notes"><span data-i18n="heroBenefitEasy">✦&nbsp; Ыңғайлы</span><span data-i18n="heroBenefitSafe">✦&nbsp; Қауіпсіз</span><span data-i18n="heroBenefitFast">✦&nbsp; 3 минутта</span></div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-photo" src="/static/images/coastline.jpg" alt="Көгілдір теңіз бен жартасты жағалау" data-i18n-attr="alt:heroImageAlt">
+        <span class="art-caption" data-i18n="artCaption">КАСПИЙ ТЕҢІЗІ · ҚАЗАҚСТАН</span>
+      </div>
+      <div class="search-panel">
+        <div class="field-group port-field"><label for="origin" data-i18n="from">ҚАЙДАН</label><div class="input-wrap"><span class="field-icon">⌖</span><select id="origin"><option value="" data-i18n="anyPort">Кез келген порт</option></select></div></div>
+        <button id="swap-ports" class="swap-button" title="Порттарды ауыстыру" aria-label="Порттарды ауыстыру" data-i18n-attr="title:swapPorts;aria-label:swapPorts">⇄</button>
+        <div class="field-group port-field"><label for="destination" data-i18n="to">ҚАЙДА</label><div class="input-wrap"><span class="field-icon">⚑</span><select id="destination"><option value="" data-i18n="anyPort">Кез келген порт</option></select></div></div>
+        <div class="field-group date-field"><label for="travel-date" data-i18n="departureDate">ЖӨНЕЛУ КҮНІ</label><div class="input-wrap"><span class="field-icon">▦</span><input id="travel-date" type="date"></div></div>
+        <div class="field-group passenger-field"><label for="passengers" data-i18n="passengers">ЖОЛАУШЫЛАР</label><div class="input-wrap"><span class="field-icon">♙</span><select id="passengers"><option value="1" data-i18n="passenger1">1 жолаушы</option><option value="2" data-i18n="passenger2">2 жолаушы</option><option value="3" data-i18n="passenger3">3 жолаушы</option><option value="4" data-i18n="passenger4">4 жолаушы</option></select></div></div>
+        <button class="primary-button search-button" id="search-button"><span data-i18n="searchSailing">Рейсті іздеу</span> <span class="search-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="results-section" id="results">
+      <div class="section-heading"><div><div class="eyebrow muted-eyebrow" data-i18n="yourRoute">СІЗДІҢ БАҒЫТЫҢЫЗ</div><h2 data-i18n="popularSailings">Танымал рейстер</h2><p id="results-caption" data-i18n="planCaspian">Каспий теңізіне сапарды жоспарлаңыз</p></div><div class="results-tools"><label class="filter-chip"><input id="filter-meals" type="checkbox"> <span data-i18n="meals">Тамақтану</span></label><label class="filter-chip"><input id="filter-wifi" type="checkbox"> Wi-Fi</label><select id="filter-class" class="compact-select"><option value="" data-i18n="anyClass">Кез келген класс</option><option value="Кресло" data-i18n="seatClass">Орындық</option><option value="Комфорт" data-i18n="comfortClass">Комфорт</option><option value="Каюта" data-i18n="cabinClass">Каюта</option></select><select id="sort-by" class="compact-select"><option value="time" data-i18n="sortTime">Алдымен ертерек</option><option value="price" data-i18n="sortPrice">Алдымен арзанырақ</option><option value="duration" data-i18n="sortDuration">Алдымен жылдамырақ</option></select></div></div>
+      <div id="sailing-list" class="sailing-grid"><div class="loading-card" data-i18n="loadingSailings">Рейстер жүктелуде…</div></div>
+    </section>
+
+    <section class="inspiration-section">
+      <div class="inspiration-heading"><div><div class="eyebrow muted-eyebrow" data-i18n="chooseRoute">БАҒЫТЫҢЫЗДЫ ТАҢДАҢЫЗ</div><h2 data-i18n="feelTheSea">Теңіздің тынысын сезініңіз</h2></div><p><span data-i18n="findYourShore">Өз жағалауыңызды табыңыз —</span><br><span data-i18n="letTripBegin">саяхатыңыз басталсын.</span></p></div>
+      <div class="inspiration-grid">
+        <button class="inspiration-card" data-origin="Aktau" data-destination="Kuryk">
+          <img src="/static/images/caspian-sea.jpg" alt="Жағалаудағы теңіз толқындары" data-i18n-attr="alt:photoWaves" loading="lazy">
+          <span class="photo-shade"></span><span class="photo-label"><small data-i18n="fromAktau">АҚТАУДАН</small><strong data-i18n="towardSea">Теңізге қарай</strong><span data-i18n="routeAktauKuryk">Ақтау → Құрық&nbsp; ↗</span></span>
+        </button>
+        <button class="inspiration-card" data-origin="Aktau" data-destination="Bautino">
+          <img src="/static/images/coast-boats.jpg" alt="Құмды жағалаудағы шағын қайықтар" data-i18n-attr="alt:photoBoats" loading="lazy">
+          <span class="photo-shade"></span><span class="photo-label"><small data-i18n="newHorizons">ЖАҢА КӨКЖИЕКТЕР</small><strong data-i18n="discoverCoast">Жағалауды зерттеңіз</strong><span data-i18n="routeAktauBautino">Ақтау → Баутино&nbsp; ↗</span></span>
+        </button>
+        <button class="inspiration-card" data-origin="Kuryk" data-destination="Aktau">
+          <img src="/static/images/coastline.jpg" alt="Жартасты жағалау мен көгілдір теңіз" data-i18n-attr="alt:photoCoast" loading="lazy">
+          <span class="photo-shade"></span><span class="photo-label"><small data-i18n="timeForYourself">ӨЗІҢІЗГЕ УАҚЫТ</small><strong data-i18n="travelLight">Жеңіл саяхаттаңыз</strong><span data-i18n="routeKurykAktau">Құрық → Ақтау&nbsp; ↗</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="benefits" id="how">
+      <div class="benefit"><span class="benefit-icon">⌁</span><div><h3 data-i18n="benefitAllInOne">Бәрі бір жерде</h3><p data-i18n="benefitAllInOneText">Кесте, бағалар мен шарттар — іздеп әуре болмайсыз.</p></div></div>
+      <div class="benefit"><span class="benefit-icon">◈</span><div><h3 data-i18n="benefitChooseSeat">Орынды өзіңіз таңдаңыз</h3><p data-i18n="benefitChooseSeatText">Борттағы ыңғайлы класс пен орынды таңдаңыз.</p></div></div>
+      <div class="benefit"><span class="benefit-icon">⌑</span><div><h3 data-i18n="benefitTicket">Билет әрдайым жаныңызда</h3><p data-i18n="benefitTicketText">Электрондық билетті ашуға немесе басып шығаруға болады.</p></div></div>
+    </section>
+
+    <section class="safety-banner"><div class="safety-symbol">✳</div><div><strong data-i18n="plansChange">Жоспар өзгеруі мүмкін. Біз жаныңыздамыз.</strong><p data-i18n="trackStatus">Рейс мәртебесі мен қайтару шарттарын сайттан бақылаңыз.</p></div><a href="#results"><span data-i18n="viewSailings">Рейстерді көру</span> <span>→</span></a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">K</span><span>Keme<span class="brand-accent">Go</span></span></a><span data-i18n="footerTagline">Теңіз ойлағаннан жақын.</span><span data-i18n="footerCopyright">© 2026 KemeGo · Демо-нұсқа</span></footer>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
